@@ -1,6 +1,6 @@
 ## bokpipe - processing of 90Prime images
 
-The basic workflow is as follows: first, create a log of observations using [bokobsdb.py](https://github.com/legacysurvey/rapala/blob/master/bokpipe/bokobsdb.py). The resulting log is a FITS table that is fed into a `BokDataManager` object from [bokdm.py](https://github.com/legacysurvey/rapala/blob/master/bokpipe/bokdm.py). This object construct lists of calibration frames and associates science frames with them, and allows lists of frames to be selected by night/filter/etc. Finally, [bokpl.py](https://github.com/legacysurvey/rapala/blob/master/bokpipe/bokpl.py) contains the high-level pipeline code that performs all processing steps.
+The basic workflow is as follows: first, create a log of observations using [bokobsdb.py](https://github.com/legacysurvey/rapala/blob/master/bokpipe/bokobsdb.py). The resulting log is a FITS table that is fed into a `BokDataManager` object from [bokdm.py](https://github.com/legacysurvey/rapala/blob/master/bokpipe/bokdm.py). This object constructs lists of calibration frames and associates science frames with them, and allows lists of frames to be selected by night/filter/etc. Finally, [bokpl.py](https://github.com/legacysurvey/rapala/blob/master/bokpipe/bokpl.py) contains the high-level pipeline code that performs all processing steps.
 
 Three base classes are defined in [bokutil.py](https://github.com/legacysurvey/rapala/blob/master/bokpipe/bokutil.py):
 
