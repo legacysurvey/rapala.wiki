@@ -1,0 +1,11 @@
+## bokpipe - processing of 90Prime images
+
+The basic workflow is as follows: first, create a log of observations using [bokobsdb.py](https://github.com/legacysurvey/rapala/blob/master/bokpipe/bokobsdb.py). The resulting log is a FITS table that is fed into a `BokDataManager` object from [bokdm.py](https://github.com/legacysurvey/rapala/blob/master/bokpipe/bokdm.py). This object construct lists of calibration frames and associates science frames with them, and allows lists of frames to be selected by night/filter/etc. Finally, [bokpl.py](https://github.com/legacysurvey/rapala/blob/master/bokpipe/bokpl.py) contains the high-level pipeline code that performs all processing steps.
+
+Three base classes are defined in [bokutil.py](https://github.com/legacysurvey/rapala/blob/master/bokpipe/bokutil.py):
+
+1. `BokMefImage` - container for an multi-extension FITS image. This object can be iterated, which returns the contents of each extension in order. It can associate masks with the image data. It can also allow for the image data to be modified (e.g., during iteration of the extensions), and store the results either in-place or in a new file.
+
+2. `BokProcess` - defines actions to be taken on a list of files, by iterating over the list, creating a `BokMefImage` for each file, and then performing the specified actions on each extension and storing the output (although read-only processes are also allowed). The simplest example of a `BokProcess` is `BokImArith`, defined in [bokproc.py](https://github.com/legacysurvey/rapala/blob/master/bokpipe/bokproc.py), which performs simple arithmetic operations on the image data, akin to IRAF `imarith`. Includes support for `multiprocessing` by sending individual files or groups of files to be handled in subprocesses.
+
+3. `BokMefImageCube` - loads a list of files into an image cube, optionally rejects outliers, and then stacks the cube into a final result. Images can be scaled and weighted, and both exposure time and variance images can be output. The stacking can be done in chunks to avoid memory overruns. The simplest example is `ClippedMeanStack`, which simply calculates the average of each image pixel in the cube after sigma-clipping.
