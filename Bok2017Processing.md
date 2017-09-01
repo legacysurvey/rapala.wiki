@@ -36,3 +36,5 @@ make obsdb XARGS=-R
 ```
 
 where the `-R` is needed to rebuild the database by scraping for new files. At this point it is good to check that the new database matches your expectation by comparing `config/sdssrm-bok.fits` and `config/sdssrm-bok.fits.gz`, where the latter is the (untouched) previous version. If everything looks good, run `gzip config/sdssrm-bok.fits` and overwrite the existing file, then do `git commit config/sdssrm-bok.fits.gz` to save the new version.
+
+See this [checkin](https://github.com/imcgreer/idmrm/commit/254226693d78b3a398e29ccb1c8285b159db2409) for the completion of the above steps.
